@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <script>
+(function () {
+  // endereço que não existe (casa que saiu, link antigo): procura a raiz do site subindo pastas até achar o favicon e vai para lá com a nota
+  var done = false;
+  window.__irParaEntrada = function () {
+    if (done) return;
+    done = true;
+    var parts = location.pathname.split("/").filter(Boolean);
+    (function tryN(n) {
+      if (n < 0) return location.replace("/#indisponivel");
+      var pre = "/" + parts.slice(0, n).join("/") + (n ? "/" : "");
+      fetch(pre + "favicon.svg", { method: "HEAD", cache: "no-store" })
+        .then(function (r) {
+          if (r.ok && (r.headers.get("content-type") || "").indexOf("svg") > -1) location.replace(pre + "#indisponivel");
+          else tryN(n - 1);
+        })
+        .catch(function () { tryN(n - 1); });
+    })(parts.length - 1);
+  };
+})();
+      // o script principal não carregou (pasta errada): sai do ecrã de carregar em vez de ficar preso
+      window.addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "SCRIPT" && /assets\//.test(t.src || "")) window.__irParaEntrada(); }, true);
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14110e" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Tejo One · Lisboa, frente rio · Explore as casas</title>
+    <meta name="description" content="Rode à volta do Tejo One, abra qualquer piso e veja todas as casas na planta, com área, orientação e preço. Entre nas casas modelo em 360 e marque a sua visita." />
+    <link rel="preload" as="image" href="./assets/orbita360/v000.webp" media="(min-width: 760px)" type="image/webp" />
+    <script type="module" crossorigin src="./assets/index-awNSat8X.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZSy05S2.css">
+      <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tejo One · Lisboa, frente rio · Explore as casas" />
+    <meta property="og:description" content="Rode à volta do Tejo One, abra qualquer piso e veja todas as casas na planta, com área, orientação e preço. Entre nas casas modelo em 360 e marque a sua visita." />
+    <meta property="og:image" content="https://tomas476.github.io/tejo-one/tejo-one-capa-1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:url" content="https://tomas476.github.io/tejo-one/" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main id="app" data-view="orbit"></main>
+    <div id="arranque" aria-live="polite">
+      <style>#arranque{z-index:999;color:#f3ece2;background:radial-gradient(120% 80% at 50% 100%,#2a2119 0%,#120e0b 60%);place-items:center;font-family:Manrope Variable,Manrope,system-ui,sans-serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}#arranque.sai{opacity:0;visibility:hidden}#arranque .ar-fundo{object-fit:cover;filter:blur(14px)brightness(.36)saturate(.9);width:100%;height:100%;position:absolute;inset:0;transform:scale(1.08)}#arranque .ar-in{text-align:center;justify-items:center;gap:22px;padding:24px;display:grid}#arranque svg{width:min(46vw,190px);height:auto;overflow:visible}#arranque svg path{fill:none;stroke:#e9c79cd9;stroke-width:1.2px;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:2.2s cubic-bezier(.6,0,.2,1) forwards ar-traco}#arranque svg path.lj{stroke:#f3ece247;animation-delay:.6s}#arranque .ar-nome{letter-spacing:.42em;text-indent:.42em;font-size:13px;font-weight:600}#arranque .ar-sub{letter-spacing:.3em;text-indent:.3em;color:#f3ece28c;text-transform:uppercase;margin-top:6px;font-size:10px}#arranque .ar-barra{background:#f3ece21f;width:min(52vw,200px);height:1px;overflow:hidden}#arranque .ar-barra i{background:linear-gradient(90deg,#0000,#e9c79c,#0000);width:40%;height:100%;animation:1.4s ease-in-out infinite ar-corre;display:block}#arranque .ar-txt{letter-spacing:.16em;color:#f3ece299;font-size:11px}#arranque .ar-frase{color:#f3ece2db;max-width:340px;margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:300;line-height:1.5}@keyframes ar-traco{to{stroke-dashoffset:0}}@keyframes ar-corre{0%{transform:translate(-100%)}to{transform:translate(250%)}}</style>
+      <img class="ar-fundo" src="assets/orbita360/v000@960.webp" srcset="assets/orbita360/v000@960.webp 960w, assets/orbita360/v000@1280.webp 1280w, assets/orbita360/v000.webp 1920w" sizes="(max-aspect-ratio: 9/10) 165vw, 100vw" fetchpriority="high" decoding="async" alt="" />
+      <div class="ar-in" style="position:relative">
+        <svg viewBox="0 0 120 150" aria-hidden="true">
+          <path style="--l:330" d="M14 146V22q0-6 6-6h44q6 0 6 6v124"/>
+          <path style="--l:300" d="M70 146V40q0-6 6-6h30q6 0 6 6v106"/>
+          <path class="lj" style="--l:60" d="M14 40h56M14 64h56M14 88h56M14 112h56"/>
+          <path class="lj" style="--l:44" d="M70 58h42M70 82h42M70 106h42M70 130h42"/>
+          <path style="--l:110" d="M4 146h112"/>
+        </svg>
+        <div><div class="ar-nome">TEJO ONE</div><div class="ar-sub">Lisboa · Frente rio</div></div>
+        <p class="ar-frase">Rode o prédio, escolha o piso e a casa, e entre em cada divisão como se lá estivesse.</p>
+        <div class="ar-barra"><i></i></div>
+        <div class="ar-txt">A preparar a visita ao prédio</div>
+      </div>
+      <script>
+        (function(){var a=document.getElementById("arranque");function sai(){if(!a||a.classList.contains("sai"))return;a.classList.add("sai");setTimeout(function(){a.remove()},800)}document.addEventListener("tejo:pronto",sai);setTimeout(sai,15000)})();
+      </script>
+    </div>
+    <noscript>Para explorar o Tejo One é preciso JavaScript. Fale connosco pelo WhatsApp: <a href="https://wa.me/351000000000">Marcar visita</a></noscript>
+  </body>
+</html>

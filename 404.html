@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tejo One</title>
+<style>html,body{margin:0;height:100%;background:#14100d}</style>
+<script>
+(function () {
+  // endereço que não existe (casa que saiu, link antigo): procura a raiz do site subindo pastas até achar o favicon e vai para lá com a nota
+  var done = false;
+  window.__irParaEntrada = function () {
+    if (done) return;
+    done = true;
+    var parts = location.pathname.split("/").filter(Boolean);
+    (function tryN(n) {
+      if (n < 0) return location.replace("/#indisponivel");
+      var pre = "/" + parts.slice(0, n).join("/") + (n ? "/" : "");
+      fetch(pre + "favicon.svg", { method: "HEAD", cache: "no-store" })
+        .then(function (r) {
+          if (r.ok && (r.headers.get("content-type") || "").indexOf("svg") > -1) location.replace(pre + "#indisponivel");
+          else tryN(n - 1);
+        })
+        .catch(function () { tryN(n - 1); });
+    })(parts.length - 1);
+  };
+})();
+window.__irParaEntrada();
+</script>
+</head>
+<body></body>
+</html>
